@@ -25,7 +25,6 @@ export class UserEntity {
   @BeforeInsert()
   @BeforeUpdate()
   async hashPassword() {
-    console.log('hashing');
     if (this.password) {
       const salt = await bycrpt.genSalt(10);
       this.password = await bycrpt.hash(this.password, salt);

@@ -5,6 +5,7 @@ import { LoginUserDto } from 'src/user/dtos/loginUser.dto';
 import { UserEntity } from 'src/user/user.entity';
 import { Repository } from 'typeorm';
 import { compare } from 'bcrypt';
+import { sign } from 'jsonwebtoken';
 
 @Injectable()
 export class UserService {
@@ -28,8 +29,6 @@ export class UserService {
       },
     });
 
-    //console.log(user);
-
     if (!user) {
       throw new HttpException(
         'Wrong Email or Password',
@@ -37,13 +36,8 @@ export class UserService {
       );
     }
 
-    console.log(loginUserDto.password);
-    console.log(user.password);
-
     // comparing passwords
     const matchedPassword = await compare(loginUserDto.password, user.password);
-
-    console.log(matchedPassword);
 
     if (!matchedPassword) {
       throw new HttpException(
@@ -51,7 +45,25 @@ export class UserService {
         HttpStatus.UNAUTHORIZED,
       );
     }
+    console.log(process.env.JWT_SECRET);
 
-    return 'login success';
+    const token = this.generateToken(user);
+
+    return token;
+  }
+
+  getInfo() {
+    return 'info';
+  }
+
+  generateToken(user: UserEntity) {
+    return sign(
+      {
+        id: user.id,
+        username: user.username,
+        email: user.email,
+      },
+      process.env.JWT_SECRET,
+    );
   }
 }

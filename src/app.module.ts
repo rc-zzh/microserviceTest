@@ -3,6 +3,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UserModule } from 'src/user/user.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ConfigModule } from '@nestjs/config';
 import { UserEntity } from 'src/user/user.entity';
 
 @Module({
@@ -17,6 +18,7 @@ import { UserEntity } from 'src/user/user.entity';
       entities: [UserEntity],
       synchronize: true,
     }),
+    ConfigModule.forRoot({ isGlobal: true }),
     UserModule,
   ],
   controllers: [AppController],
