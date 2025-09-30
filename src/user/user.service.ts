@@ -14,8 +14,10 @@ export class UserService {
     return 'all users';
   }
 
-  createUser(createUserDto: CreateUserDto) {
-    return this.userRepository.save(createUserDto);
+  async createUser(createUserDto: CreateUserDto) {
+    const createdUser = new UserEntity();
+    Object.assign(createdUser, createUserDto);
+    return await this.userRepository.save(createdUser);
   }
 
   async loginUser(loginUserDto: LoginUserDto) {
