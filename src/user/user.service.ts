@@ -56,6 +56,14 @@ export class UserService {
     return 'info';
   }
 
+  async findById(userId: number) {
+    return await this.userRepository.findOne({
+      where: {
+        id: userId,
+      },
+    });
+  }
+
   generateToken(user: UserEntity) {
     return sign(
       {
