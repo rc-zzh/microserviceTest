@@ -1,7 +1,10 @@
-import { Injectable, Req } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable, Req } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import { CreateUserDto } from 'src/user/dtos/createUser.dto';
+import { LoginUserDto } from 'src/user/dtos/loginUser.dto';
 import { UserEntity } from 'src/user/user.entity';
 import { Repository } from 'typeorm';
+import { compare } from 'bcrypt';
 
 @Injectable()
 export class UserService {
@@ -11,7 +14,42 @@ export class UserService {
     return 'all users';
   }
 
-  createUser(createUserDto) {
-    return createUserDto;
+  createUser(createUserDto: CreateUserDto) {
+    return this.userRepository.save(createUserDto);
+  }
+
+  async loginUser(loginUserDto: LoginUserDto) {
+    // check if user exist by email
+    const user = await this.userRepository.findOne({
+      where: {
+        email: loginUserDto.email,
+      },
+    });
+
+    //console.log(user);
+
+    if (!user) {
+      throw new HttpException(
+        'Wrong Email or Password',
+        HttpStatus.UNAUTHORIZED,
+      );
+    }
+
+    console.log(loginUserDto.password);
+    console.log(user.password);
+
+    // comparing passwords
+    const matchedPassword = await compare(loginUserDto.password, user.password);
+
+    console.log(matchedPassword);
+
+    if (!matchedPassword) {
+      throw new HttpException(
+        'Wrong Email or Password',
+        HttpStatus.UNAUTHORIZED,
+      );
+    }
+
+    return 'login success';
   }
 }
