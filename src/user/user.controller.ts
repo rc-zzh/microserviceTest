@@ -1,4 +1,5 @@
-import { Controller, Get } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
+import { CreateUserDto } from 'src/user/dtos/createUser.dto';
 import { UserService } from 'src/user/user.service';
 
 @Controller('user')
@@ -7,5 +8,10 @@ export class UserController {
   @Get('users')
   getUsers() {
     return this.userService.getUsers();
+  }
+
+  @Post()
+  registerUser(@Body() createUserDto: CreateUserDto) {
+    return this.userService.createUser(createUserDto);
   }
 }
