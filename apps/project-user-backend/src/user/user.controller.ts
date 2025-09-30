@@ -1,8 +1,8 @@
 import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
-import { AuthGuard } from 'src/user/auth.guard';
-import { CreateUserDto } from 'src/user/dtos/createUser.dto';
-import { LoginUserDto } from 'src/user/dtos/loginUser.dto';
-import { UserService } from 'src/user/user.service';
+import { AuthGuard } from 'apps/project-user-backend/src/user/auth.guard';
+import { CreateUserDto } from 'apps/project-user-backend/src/user/dtos/createUser.dto';
+import { LoginUserDto } from 'apps/project-user-backend/src/user/dtos/loginUser.dto';
+import { UserService } from 'apps/project-user-backend/src/user/user.service';
 
 @Controller('user')
 export class UserController {

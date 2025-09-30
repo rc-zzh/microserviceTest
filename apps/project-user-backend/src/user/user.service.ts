@@ -1,8 +1,8 @@
 import { HttpException, HttpStatus, Injectable, Req } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { CreateUserDto } from 'src/user/dtos/createUser.dto';
-import { LoginUserDto } from 'src/user/dtos/loginUser.dto';
-import { UserEntity } from 'src/user/user.entity';
+import { CreateUserDto } from 'apps/project-user-backend/src/user/dtos/createUser.dto';
+import { LoginUserDto } from 'apps/project-user-backend/src/user/dtos/loginUser.dto';
+import { UserEntity } from 'apps/project-user-backend/src/user/user.entity';
 import { Repository } from 'typeorm';
 import { compare } from 'bcrypt';
 import { sign } from 'jsonwebtoken';

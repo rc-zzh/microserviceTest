@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { UserModule } from 'src/user/user.module';
+import { UserModule } from 'apps/project-user-backend/src/user/user.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
-import { UserEntity } from 'src/user/user.entity';
+import { UserEntity } from 'apps/project-user-backend/src/user/user.entity';
 
 @Module({
   imports: [

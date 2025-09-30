@@ -1,8 +1,32 @@
 {
   "$schema": "https://json.schemastore.org/nest-cli",
   "collection": "@nestjs/schematics",
-  "sourceRoot": "src",
+  "sourceRoot": "apps/project-user-backend/src",
   "compilerOptions": {
-    "deleteOutDir": true
+    "deleteOutDir": true,
+    "webpack": true,
+    "tsConfigPath": "apps/project-user-backend/tsconfig.app.json"
+  },
+  "monorepo": true,
+  "root": "apps/project-user-backend",
+  "projects": {
+    "note": {
+      "type": "application",
+      "root": "apps/note",
+      "entryFile": "main",
+      "sourceRoot": "apps/note/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/note/tsconfig.app.json"
+      }
+    },
+    "project-user-backend": {
+      "type": "application",
+      "root": "apps/project-user-backend",
+      "entryFile": "main",
+      "sourceRoot": "apps/project-user-backend/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/project-user-backend/tsconfig.app.json"
+      }
+    }
   }
 }
