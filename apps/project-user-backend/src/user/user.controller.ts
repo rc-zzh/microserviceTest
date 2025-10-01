@@ -1,9 +1,19 @@
-import { Body, Controller, Get, Inject, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Inject,
+  Param,
+  Post,
+  Put,
+  UseGuards,
+} from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
 import { NOTE_SERVICE_RABBITMQ } from 'apps/project-user-backend/src/constants';
 import { AuthGuard } from 'apps/project-user-backend/src/user/auth.guard';
 import { CreateUserDto } from 'apps/project-user-backend/src/user/dtos/createUser.dto';
 import { LoginUserDto } from 'apps/project-user-backend/src/user/dtos/loginUser.dto';
+import { UpdateUserDto } from 'apps/project-user-backend/src/user/dtos/updateUser.dto';
 import { UserService } from 'apps/project-user-backend/src/user/user.service';
 
 @Controller('user')
@@ -33,5 +43,11 @@ export class UserController {
   @Post('login')
   loginUser(@Body() loginUserDto: LoginUserDto) {
     return this.userService.loginUser(loginUserDto);
+  }
+
+  @Put(':id')
+  @UseGuards(AuthGuard)
+  updateUser(@Body() updateUserDto: UpdateUserDto, @Param('id') id: number) {
+    return this.userService.updateUser(updateUserDto, id);
   }
 }

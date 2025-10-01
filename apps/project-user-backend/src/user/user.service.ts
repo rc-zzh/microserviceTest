@@ -6,6 +6,7 @@ import { UserEntity } from 'apps/project-user-backend/src/user/user.entity';
 import { Repository } from 'typeorm';
 import { compare } from 'bcrypt';
 import { sign } from 'jsonwebtoken';
+import { UpdateUserDto } from 'apps/project-user-backend/src/user/dtos/updateUser.dto';
 
 @Injectable()
 export class UserService {
@@ -71,23 +72,37 @@ export class UserService {
         HttpStatus.UNAUTHORIZED,
       );
     }
-    console.log(process.env.JWT_SECRET);
 
     const token = this.generateToken(user);
 
     return token;
   }
 
+  async updateUser(updateUserDto: UpdateUserDto, id: number) {
+    const user = await this.findById(id);
+    Object.assign(user, updateUserDto);
+    return await this.userRepository.save(user);
+  }
+
   getInfo() {
     return 'info';
   }
 
-  async findById(userId: number) {
-    return await this.userRepository.findOne({
+  async findById(userId: number): Promise<UserEntity> {
+    const user = await this.userRepository.findOne({
       where: {
         id: userId,
       },
     });
+
+    if (!user) {
+      throw new HttpException(
+        `User with ${userId} not found`,
+        HttpStatus.NOT_FOUND,
+      );
+    }
+
+    return user;
   }
 
   generateToken(user: UserEntity) {

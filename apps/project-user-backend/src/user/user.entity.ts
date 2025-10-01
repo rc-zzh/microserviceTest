@@ -21,6 +21,9 @@ export class UserEntity {
   @Column()
   password: string;
 
+  @Column({ default: 'No Bio' })
+  bio: string;
+
   // hash password before inserting
   @BeforeInsert()
   @BeforeUpdate()
