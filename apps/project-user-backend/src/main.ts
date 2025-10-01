@@ -5,5 +5,7 @@ async function bootstrap() {
   console.log('3000');
   const app = await NestFactory.create(AppModule);
   await app.listen(process.env.PORT ?? 3000);
+
+  // rabbitMQ
 }
 bootstrap();
