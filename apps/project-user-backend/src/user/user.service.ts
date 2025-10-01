@@ -29,13 +29,6 @@ export class UserService {
       },
     });
 
-    if (userEmail) {
-      throw new HttpException(
-        'Email is already in use',
-        HttpStatus.UNPROCESSABLE_ENTITY,
-      );
-    }
-
     if (username) {
       throw new HttpException(
         'Username is already in use',
@@ -43,6 +36,12 @@ export class UserService {
       );
     }
 
+    if (userEmail) {
+      throw new HttpException(
+        'Email is already in use',
+        HttpStatus.UNPROCESSABLE_ENTITY,
+      );
+    }
     const createdUser = new UserEntity();
     Object.assign(createdUser, createUserDto);
     return await this.userRepository.save(createdUser);
