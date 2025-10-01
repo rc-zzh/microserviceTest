@@ -1,12 +1,12 @@
 import { Controller, Get } from '@nestjs/common';
 import { NoteService } from './note.service';
 
-@Controller()
+@Controller('note')
 export class NoteController {
   constructor(private readonly noteService: NoteService) {}
 
-  @Get()
-  getHello(): string {
-    return this.noteService.getHello();
+  @Get('notes')
+  getNotes(): string {
+    return this.noteService.getNotes();
   }
 }
