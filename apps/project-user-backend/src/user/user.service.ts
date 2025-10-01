@@ -16,6 +16,33 @@ export class UserService {
   }
 
   async createUser(createUserDto: CreateUserDto) {
+    // check if email and username is already used
+    const userEmail = await this.userRepository.findOne({
+      where: {
+        email: createUserDto.email,
+      },
+    });
+
+    const username = await this.userRepository.findOne({
+      where: {
+        username: createUserDto.username,
+      },
+    });
+
+    if (userEmail) {
+      throw new HttpException(
+        'Email is already in use',
+        HttpStatus.UNPROCESSABLE_ENTITY,
+      );
+    }
+
+    if (username) {
+      throw new HttpException(
+        'Username is already in use',
+        HttpStatus.UNPROCESSABLE_ENTITY,
+      );
+    }
+
     const createdUser = new UserEntity();
     Object.assign(createdUser, createUserDto);
     return await this.userRepository.save(createdUser);
